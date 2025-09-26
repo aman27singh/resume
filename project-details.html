@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Details</title>
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+  <main>
+    <section id="project-details">
+      <h1 id="project-title">Project Title</h1>
+      <img id="project-image" src="" alt="Project Image" style="max-width:400px;">
+      <p id="project-category">Category</p>
+      <p id="project-description">Project description will appear here.</p>
+      <a href="index.html">Back to Portfolio</a>
+    </section>
+  </main>
+  <script>
+    // Get query params
+    const params = new URLSearchParams(window.location.search);
+    const title = params.get('title');
+    const image = params.get('image');
+    const category = params.get('category');
+    const description = params.get('description');
+
+    if (title) document.getElementById('project-title').textContent = title;
+    if (image) document.getElementById('project-image').src = image;
+    if (category) document.getElementById('project-category').textContent = category;
+    if (description) document.getElementById('project-description').textContent = description;
+  </script>
+</body>
+</html>
